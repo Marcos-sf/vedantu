@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Privacy — Consent Moments Prototype</title>
+    <meta name="description" content="DPDP-compliant privacy experience prototype for YouTube India">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Screen 0: Welcome -->
+    <div class="screen active" id="screen-welcome">
+        <div class="welcome-container">
+            <div class="yt-logo-wrap">
+                <div class="yt-logo-composed">
+                    <svg width="40" height="28" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11 5.5l8 4.5-8 4.5V5.5z" fill="white"/></svg>
+                    <span class="yt-logo-text">YouTube</span>
+                </div>
+            </div>
+            <div class="welcome-badge">DPDP Act 2023 Compliant</div>
+            <h1 class="welcome-title">Your Privacy,<br><span class="gradient-text">Your Choice</span></h1>
+            <p class="welcome-subtitle">Experience YouTube's new transparent personalization — powered by India's Digital Personal Data Protection Act</p>
+            <div class="welcome-features">
+                <div class="welcome-feature"><span class="feat-icon">🎯</span><span>See what data powers your feed</span></div>
+                <div class="welcome-feature"><span class="feat-icon">🔒</span><span>Control each signal individually</span></div>
+                <div class="welcome-feature"><span class="feat-icon">👨‍👧</span><span>Built-in child protection</span></div>
+            </div>
+            <button class="btn-primary btn-glow" onclick="goTo('screen-feed')">Start Experience →</button>
+            <p class="welcome-hint">This is a prototype demonstrating the happy-path UX flow</p>
+        </div>
+    </div>
+
+    <!-- Screen 1: YouTube Feed with Consent Moment Card -->
+    <div class="screen" id="screen-feed">
+        <div class="yt-topbar">
+            <div class="yt-topbar-left">
+                <svg class="yt-icon-small" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="white"/></svg>
+                <svg class="yt-logo-mini" viewBox="0 0 90 20" fill="none"><rect width="20" height="20" rx="4" fill="#FF0000"/><path d="M8 5.5l7 4.5-7 4.5V5.5z" fill="white"/><path d="M25 15V5h1.2v10H25zm4.8-3.7V5h1.2v6.2c0 1.5.8 2.4 2.1 2.4s2.1-.9 2.1-2.4V5h1.2v6.3c0 2.2-1.3 3.6-3.3 3.6s-3.3-1.4-3.3-3.6z" fill="white"/></svg>
+            </div>
+            <div class="yt-search-bar">
+                <input type="text" placeholder="Search" id="search-input" readonly>
+                <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="#888"/></svg>
+            </div>
+            <div class="yt-topbar-right">
+                <div class="privacy-pulse" id="privacy-pulse" onclick="goTo('screen-pulse')">
+                    <div class="pulse-dot green"></div>
+                </div>
+                <div class="avatar" onclick="goTo('screen-pulse')">N</div>
+            </div>
+        </div>
+
+        <div class="yt-feed">
+            <div class="yt-chips">
+                <span class="chip active">All</span>
+                <span class="chip">Music</span>
+                <span class="chip">Gaming</span>
+                <span class="chip">News</span>
+                <span class="chip">Cooking</span>
+                <span class="chip">Live</span>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card" id="vid1">
+                    <div class="video-thumb" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <div class="thumb-text">🧘 Morning Yoga Routine</div>
+                        <span class="duration">12:34</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">Y</div>
+                        <div><div class="video-title">Morning Yoga for Beginners</div><div class="video-meta">Yoga With Priya · 2.1M views · 3 days ago</div></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <div class="thumb-text">🍳 Quick Dinner Ideas</div>
+                        <span class="duration">8:22</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">R</div>
+                        <div><div class="video-title">5-Minute Indian Dinner Recipes</div><div class="video-meta">Ranveer's Kitchen · 890K views · 1 week ago</div></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <div class="thumb-text">📱 Tech Review</div>
+                        <span class="duration">15:07</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">T</div>
+                        <div><div class="video-title">Best Phones Under ₹20,000</div><div class="video-meta">TechBar · 1.5M views · 5 days ago</div></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumb" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <div class="thumb-text">🎵 Bollywood Hits</div>
+                        <span class="duration">4:15</span>
+                    </div>
+                    <div class="video-info">
+                        <div class="channel-avatar">M</div>
+                        <div><div class="video-title">Top 10 Songs This Week</div><div class="video-meta">Music India · 5.2M views · 2 days ago</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Consent Moment Card -->
+        <div class="consent-card" id="consent-card">
+            <div class="consent-card-inner">
+                <div class="consent-header">
+                    <span class="consent-icon">🔍</span>
+                    <span class="consent-label">Consent Moment</span>
+                    <span class="dpdp-badge">DPDP Compliant</span>
+                </div>
+                <h3 class="consent-title">Your Searches Power Recommendations</h3>
+                <p class="consent-desc">Sharing your search history helps us find videos you'll love — like <strong>"Morning Yoga Routine"</strong> and <strong>"Beginner Stretches"</strong></p>
+                <div class="consent-comparison">
+                    <div class="consent-option with-data">
+                        <div class="option-icon">✨</div>
+                        <div class="option-label">With search data</div>
+                        <div class="option-detail">Personalized results matching your interests</div>
+                    </div>
+                    <div class="consent-option without-data">
+                        <div class="option-icon">📊</div>
+                        <div class="option-label">Without search data</div>
+                        <div class="option-detail">Generic trending content for your region</div>
+                    </div>
+                </div>
+                <div class="consent-actions">
+                    <button class="btn-consent-accept" id="btn-accept" onclick="acceptConsent()">✓ Share Searches</button>
+                    <button class="btn-consent-decline" onclick="declineConsent()">✗ Keep Private</button>
+                </div>
+                <p class="consent-footer">Change anytime via <span class="pulse-link" onclick="goTo('screen-pulse')">Privacy Pulse ◉</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Consent Accepted Confirmation -->
+    <div class="screen" id="screen-accepted">
+        <div class="confirmation-container">
+            <div class="confirm-animation">
+                <div class="confirm-circle">
+                    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="none" stroke="#4ade80" stroke-width="2"/><path fill="none" stroke="#4ade80" stroke-width="3" d="M14 27l7 7 16-16"/></svg>
+                </div>
+            </div>
+            <h2 class="confirm-title">Search History — Shared ✓</h2>
+            <p class="confirm-subtitle">Your recommendations will now include content tailored to your searches</p>
+            <div class="confirm-card">
+                <div class="confirm-row"><span>📍 What's shared</span><span class="tag-on">Search queries</span></div>
+                <div class="confirm-row"><span>🎯 Powers</span><span>Recommendations, suggestions</span></div>
+                <div class="confirm-row"><span>🔄 Change anytime</span><span class="pulse-link" onclick="goTo('screen-pulse')">Privacy Pulse ◉</span></div>
+            </div>
+            <button class="btn-primary" onclick="goTo('screen-pulse')">View Privacy Pulse →</button>
+            <button class="btn-secondary" onclick="goTo('screen-feed')">Back to Feed</button>
+        </div>
+    </div>
+
+    <!-- Screen 3: Privacy Pulse -->
+    <div class="screen" id="screen-pulse">
+        <div class="yt-topbar">
+            <div class="yt-topbar-left">
+                <svg class="yt-icon-small" viewBox="0 0 24 24" onclick="goTo('screen-feed')"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="white"/></svg>
+                <span class="topbar-title">Privacy Pulse</span>
+            </div>
+            <div class="yt-topbar-right">
+                <div class="privacy-pulse active"><div class="pulse-dot green"></div></div>
+            </div>
+        </div>
+
+        <div class="pulse-container">
+            <div class="pulse-hero">
+                <div class="score-ring">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#333" stroke-width="8"/>
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#scoreGrad)" stroke-width="8" stroke-dasharray="339.29" stroke-dashoffset="101.79" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                        <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+                    </svg>
+                    <div class="score-text">7<span>/10</span></div>
+                </div>
+                <div class="score-label">Privacy Score</div>
+                <p class="score-desc">You're sharing 3 of 5 data signals. This powers your personalized experience.</p>
+            </div>
+
+            <div class="signals-section">
+                <h3 class="section-title">Your Data Signals</h3>
+                <div class="signal-card on" id="signal-watch">
+                    <div class="signal-left">
+                        <div class="signal-icon">👁️</div>
+                        <div>
+                            <div class="signal-name">Watch History</div>
+                            <div class="signal-powers">Powers: Home Feed, Up Next</div>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="signal-card on" id="signal-search">
+                    <div class="signal-left">
+                        <div class="signal-icon">🔍</div>
+                        <div>
+                            <div class="signal-name">Search History</div>
+                            <div class="signal-powers">Powers: Search suggestions, recs</div>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="signal-card off">
+                    <div class="signal-left">
+                        <div class="signal-icon">📍</div>
+                        <div>
+                            <div class="signal-name">Location</div>
+                            <div class="signal-powers">Powers: Local news, language</div>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+                <div class="signal-card on">
+                    <div class="signal-left">
+                        <div class="signal-icon">📢</div>
+                        <div>
+                            <div class="signal-name">Ad Interactions</div>
+                            <div class="signal-powers">Powers: Relevant ads</div>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="signal-card off">
+                    <div class="signal-left">
+                        <div class="signal-icon">🎤</div>
+                        <div>
+                            <div class="signal-name">Voice & Audio</div>
+                            <div class="signal-powers">Powers: Voice search</div>
+                        </div>
+                    </div>
+                    <label class="toggle"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+            </div>
+
+            <div class="pulse-actions">
+                <button class="btn-action" onclick="goTo('screen-guardian')">👨‍👧 Guardian Shield →</button>
+                <button class="btn-action-outline" onclick="goTo('screen-data')">⏬ Download My Data</button>
+                <button class="btn-action-danger">🗑️ Request Data Deletion</button>
+            </div>
+
+            <div class="dpdp-info">
+                <div class="dpdp-icon">🏛️</div>
+                <div>
+                    <strong>Your Rights under DPDP Act, 2023</strong>
+                    <p>You have the right to access, correct, and erase your personal data. Consent withdrawal is as easy as giving it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Guardian Shield -->
+    <div class="screen" id="screen-guardian">
+        <div class="yt-topbar">
+            <div class="yt-topbar-left">
+                <svg class="yt-icon-small" viewBox="0 0 24 24" onclick="goTo('screen-pulse')"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="white"/></svg>
+                <span class="topbar-title">Guardian Shield</span>
+            </div>
+        </div>
+
+        <div class="guardian-container">
+            <div class="guardian-hero">
+                <div class="shield-icon-large">🛡️</div>
+                <h2>Protect Young Viewers</h2>
+                <p>India's DPDP Act (Section 9) requires parental consent for users under 18. Set up Guardian Shield to comply and protect your child.</p>
+            </div>
+
+            <div class="guardian-steps">
+                <div class="g-step completed" id="g-step-1">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Identify Child Account</h4>
+                        <p>Is this account used by someone under 18?</p>
+                        <div class="step-actions">
+                            <button class="btn-sm-primary" onclick="completeStep(1)">Yes, set up protection</button>
+                            <button class="btn-sm-ghost">No, I'm 18+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g-step" id="g-step-2">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Link Parent/Guardian</h4>
+                        <p>Enter parent's phone number or email for OTP verification</p>
+                        <div class="step-input-group">
+                            <input type="tel" placeholder="+91 98XXX XXXXX" class="step-input" id="parent-phone">
+                            <button class="btn-sm-primary" onclick="completeStep(2)">Send OTP</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="g-step" id="g-step-3">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Verify OTP</h4>
+                        <div class="otp-boxes">
+                            <input type="text" maxlength="1" class="otp-box" value="4">
+                            <input type="text" maxlength="1" class="otp-box" value="7">
+                            <input type="text" maxlength="1" class="otp-box" value="2">
+                            <input type="text" maxlength="1" class="otp-box" value="9">
+                        </div>
+                        <button class="btn-sm-primary" onclick="completeStep(3)">Verify</button>
+                    </div>
+                </div>
+
+                <div class="g-step" id="g-step-4">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Guardian Dashboard Ready!</h4>
+                        <p>Protection is now active. Here's what's changed:</p>
+                        <div class="protection-summary">
+                            <div class="prot-item"><span class="prot-icon red">🚫</span> Targeted ads — Disabled</div>
+                            <div class="prot-item"><span class="prot-icon red">🚫</span> Behavioral tracking — Disabled</div>
+                            <div class="prot-item"><span class="prot-icon green">✅</span> Basic recommendations — Active (safe content only)</div>
+                            <div class="prot-item"><span class="prot-icon green">✅</span> Weekly report card — Enabled for parent</div>
+                        </div>
+                        <button class="btn-primary" onclick="goTo('screen-dashboard')">View Guardian Dashboard →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 5: Guardian Dashboard -->
+    <div class="screen" id="screen-dashboard">
+        <div class="yt-topbar">
+            <div class="yt-topbar-left">
+                <svg class="yt-icon-small" viewBox="0 0 24 24" onclick="goTo('screen-guardian')"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="white"/></svg>
+                <span class="topbar-title">Guardian Dashboard</span>
+            </div>
+            <div class="yt-topbar-right">
+                <div class="parent-badge">👨 Parent View</div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div class="dash-hero-card">
+                <div class="dash-child-info">
+                    <div class="child-avatar">A</div>
+                    <div>
+                        <h3>Ananya's Account</h3>
+                        <p>Age: 16 · Protected since July 2026</p>
+                    </div>
+                </div>
+                <div class="protection-status">
+                    <span class="status-badge active">🛡️ Protection Active</span>
+                </div>
+            </div>
+
+            <div class="dash-section">
+                <h3 class="section-title">Weekly Data Report Card</h3>
+                <div class="report-card">
+                    <div class="report-item">
+                        <div class="report-label">Videos Watched</div>
+                        <div class="report-value">47</div>
+                        <div class="report-trend">↓ 12% from last week</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-label">Watch Time</div>
+                        <div class="report-value">8.2 hrs</div>
+                        <div class="report-trend">↑ 5% from last week</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-label">Top Category</div>
+                        <div class="report-value">Education</div>
+                        <div class="report-trend">Science & Math</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-label">Data Collected</div>
+                        <div class="report-value">Minimal</div>
+                        <div class="report-trend">Non-personalized only</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dash-section">
+                <h3 class="section-title">Data Permissions (Parent Controlled)</h3>
+                <div class="perm-card">
+                    <div class="perm-row"><span>👁️ Watch History for Recs</span><label class="toggle"><input type="checkbox" checked><span class="slider"></span></label></div>
+                    <div class="perm-row"><span>🔍 Search History</span><label class="toggle"><input type="checkbox"><span class="slider"></span></label></div>
+                    <div class="perm-row disabled"><span>📢 Targeted Ads</span><span class="perm-locked">🔒 Blocked by law (DPDP §9)</span></div>
+                    <div class="perm-row disabled"><span>📊 Behavioral Tracking</span><span class="perm-locked">🔒 Blocked by law (DPDP §9)</span></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="goTo('screen-data')">View Data Summary →</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Download Data / Final -->
+    <div class="screen" id="screen-data">
+        <div class="yt-topbar">
+            <div class="yt-topbar-left">
+                <svg class="yt-icon-small" viewBox="0 0 24 24" onclick="goTo('screen-pulse')"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="white"/></svg>
+                <span class="topbar-title">Your Data</span>
+            </div>
+        </div>
+
+        <div class="data-container">
+            <div class="data-hero">
+                <div class="data-icon">📦</div>
+                <h2>Your Data at a Glance</h2>
+                <p>Under DPDP Act Section 6, you have the right to access all personal data YouTube holds about you.</p>
+            </div>
+
+            <div class="data-cards">
+                <div class="data-card">
+                    <div class="dc-icon">👁️</div>
+                    <div class="dc-title">Watch History</div>
+                    <div class="dc-value">2,847 videos</div>
+                    <div class="dc-period">Since Jan 2024</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon">🔍</div>
+                    <div class="dc-title">Search History</div>
+                    <div class="dc-value">1,203 queries</div>
+                    <div class="dc-period">Since Jan 2024</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon">💬</div>
+                    <div class="dc-title">Comments</div>
+                    <div class="dc-value">89 comments</div>
+                    <div class="dc-period">Across 52 videos</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-icon">👍</div>
+                    <div class="dc-title">Interactions</div>
+                    <div class="dc-value">1,456 likes</div>
+                    <div class="dc-period">342 saved videos</div>
+                </div>
+            </div>
+
+            <div class="data-actions-section">
+                <button class="btn-action"><span>⏬</span> Download All Data (JSON/CSV)</button>
+                <button class="btn-action-outline"><span>✏️</span> Request Data Correction</button>
+                <button class="btn-action-danger"><span>🗑️</span> Request Complete Deletion</button>
+            </div>
+
+            <div class="dpdp-info">
+                <div class="dpdp-icon">⚖️</div>
+                <div>
+                    <strong>DPDP Act Rights Summary</strong>
+                    <ul class="rights-list">
+                        <li>Right to access information about processing (§6)</li>
+                        <li>Right to correction and erasure (§7)</li>
+                        <li>Right to grievance redressal (§8)</li>
+                        <li>Right to withdraw consent at any time (§5)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="final-cta">
+                <button class="btn-primary btn-glow" onclick="goTo('screen-welcome')">↩ Restart Prototype</button>
+                <p class="prototype-note">End of happy-path flow. Built for Vedantu PM Assessment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="nav-dots">
+        <div class="nav-dot active" onclick="goTo('screen-welcome')" title="Welcome"></div>
+        <div class="nav-dot" onclick="goTo('screen-feed')" title="Feed + Consent"></div>
+        <div class="nav-dot" onclick="goTo('screen-pulse')" title="Privacy Pulse"></div>
+        <div class="nav-dot" onclick="goTo('screen-guardian')" title="Guardian Shield"></div>
+        <div class="nav-dot" onclick="goTo('screen-dashboard')" title="Guardian Dashboard"></div>
+        <div class="nav-dot" onclick="goTo('screen-data')" title="Your Data"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
